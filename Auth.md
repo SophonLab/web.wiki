@@ -4,7 +4,7 @@ Below is a graph showing a typical authentication workflow.
 Screen Shot 2018-01-01 at 4.20.41 PM.png 387 KB • Download
 
 
-Authentication at Frontend
+## Authentication at Frontend
 
 At frontend if we detected that current session has no user identity, the header will show a "Sign In / Register" link. Once click on that link, user will be redirected to sophon.auth0.com for identification, and once identify verified user will be redirected back to the frontend website, with "access_token" as the URL query parameter, which will then be persisted into localStorage.
 
@@ -12,6 +12,7 @@ For Authentication refresh, we uses Silent Authentication whenever we received a
 
 A global fetch is implement in frontend to handle those user authentication / token refresh, the logic can be demonstrated by the following pseudo code (a little bit complicated since we have some back-and-forth between our web page and auth0 authorize page):
 
+```
 // fetch is a function we used to get API resources
 function fetch(url, options) {
   response = originFetch(url, options) // originFetch is provided by browser
@@ -47,23 +48,26 @@ function restoreState() {
     applyAction(state.lastAction)
   end
 }
+```
 
-
-Authentication at Backend
+## Authentication at Backend
 
 We will have an authorizer deployed at AWS Api Gateway which verifies the access token from user HTTP requests. If the token is missing or not valid, HTTP 403 will be returned.
 
 If the token is valid, the following information will be carried on to upstream API endpoints:
 
+```
 sub    : 'user_id', // used as user id in our system
 email  : 'user@user.com',
 name   : 'User 1',
 picture: 'https://my.profile/user1.png'
+```
 
-Lambda Endpoints
+### Lambda Endpoints
 
 Authorization context can be retrieved via event.requestContext.authorizer.
 
+```
 module.exports.myLambdaFunction = (event, context, callback) => {
   if (event.requestContext && event.requestContext.authorizer) {
     const userId = event.requestContext.authorizer.sub;
@@ -72,10 +76,9 @@ module.exports.myLambdaFunction = (event, context, callback) => {
     const userPicture = event.requestContext.authorizer.picture;
   }
 };
+```
 
-
-
-HTTP Endpoints
+### HTTP Endpoints
 
 Headers will be appended to API request headers (if we manually did the mapping in API gateway console). As a convention let's always name them as something such as 'SOPHON-USER-ID'.
 
@@ -84,6 +87,7 @@ Screen Shot 2018-02-13 at 7.30.08 PM.png 323 KB • Download
 
 A sample header from Cloud watch logs
 
+```
 Endpoint request headers: {
   CloudFront-Viewer-Country=US, 
   CloudFront-Forwarded-Proto=https, 
@@ -111,7 +115,8 @@ Endpoint request headers: {
   X-Amzn-Trace-Id=Root=1-5a838183-80bde2c086c7aac3e7fee22e, 
   Via=2.0 268e93bbea8973f6b97c5a37790d...
 }
+```
 
-References
+## References
 
 Implicit Grant Workflow

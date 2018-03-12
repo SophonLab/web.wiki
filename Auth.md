@@ -1,8 +1,7 @@
-At sophon we use Auth0 as our identity provider.
+At sophon we use [Auth0](https://auth0.com/) as our identity provider.
 Below is a graph showing a typical authentication workflow.
 
-Screen Shot 2018-01-01 at 4.20.41 PM.png 387 KB • Download
-
+![Authentication Workflow](https://ibb.co/fyWGxn)
 
 ## Authentication at Frontend
 
@@ -83,7 +82,7 @@ module.exports.myLambdaFunction = (event, context, callback) => {
 Headers will be appended to API request headers (if we manually did the mapping in API gateway console). As a convention let's always name them as something such as 'SOPHON-USER-ID'.
 
 
-Screen Shot 2018-02-13 at 7.30.08 PM.png 323 KB • Download
+![Gateway HTTP endpoint configuration](https://ibb.co/cHWc3S)
 
 A sample header from Cloud watch logs
 
@@ -119,4 +118,4 @@ Endpoint request headers: {
 
 ## References
 
-Implicit Grant Workflow
+[Implicit Grant Workflow](https://auth0.com/docs/api-auth/grant/implicit)
